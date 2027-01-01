@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>depthofRAW Camera</title>
-<meta name="description" content="İkona dokun, gruba katıl, geri dön. İndirme sayfası kendiliğinden açılır.">
+<meta name="description" content="İkona dokun, gruba katıl, aynı ekranda Uygulamayı indir'e bas.">
 <meta property="og:title" content="depthofRAW Camera: teste katıl">
-<meta property="og:description" content="İkona dokun, gruba katıl, geri dön. İndirme sayfası kendiliğinden açılır.">
+<meta property="og:description" content="İkona dokun, gruba katıl, aynı ekranda Uygulamayı indir'e bas.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://lefsos.github.io/depthofraw-test/">
 <meta property="og:image" content="https://lefsos.github.io/depthofraw-test/icon.webp">
@@ -44,47 +44,18 @@ img { display: block; width: 100%; height: 100%; border-radius: inherit; }
 </style>
 </head>
 <body>
-<a id="go" href="https://groups.google.com/g/depthofraw-testers" target="_blank" rel="noopener" aria-label="depthofRAW Camera testine katıl"><img src="icon.webp" width="176" height="176" alt=""></a>
+<a id="go" href="https://accounts.google.com/ServiceLogin?continue=https%3A%2F%2Fgroups.google.com%2Fg%2Fdepthofraw-testers" aria-label="depthofRAW Camera testine katıl"><img src="icon.webp" width="176" height="176" alt=""></a>
 <script>
-  // The tap opens the group page. Coming back here forwards to the Play test page.
-  var TEST_URL = "https://play.google.com/apps/testing/com.depthofraw.camera";
-  var KEY = "groupOpenedAt";
-  var MAX_AGE = 60 * 60 * 1000;
-  var openedAt = 0;
-
-  function forwardIfReturning() {
-    if (document.visibilityState !== "visible") return;
-    var at = openedAt;
-    try { at = at || Number(localStorage.getItem(KEY)) || 0; } catch (e) {}
-    if (!at) return;
-    // Forward once, so going back from Play shows the icon and a tap starts over.
-    openedAt = 0;
-    try { localStorage.removeItem(KEY); } catch (e) {}
-    if (Date.now() - at < MAX_AGE) location.assign(TEST_URL);
-  }
-
-  // Google sign-in fails inside in-app browsers (Instagram, Facebook...), so
-  // there the icon reopens this page in Chrome, where the phone's account is.
+  // The icon goes through Google sign-in to the group page, whose welcome
+  // message holds the download link. Sign-in fails inside in-app browsers
+  // (Instagram, Facebook...), so there the icon reopens this page in Chrome.
   var go = document.getElementById("go");
   var ua = navigator.userAgent;
-  var inApp = /Android/.test(ua) && /; wv\)|Instagram|FBAN|FBAV/.test(ua);
-  if (inApp) {
-    go.removeAttribute("target");
+  if (/Android/.test(ua) && /; wv\)|Instagram|FBAN|FBAV/.test(ua)) {
     go.href = "intent://" + location.host + location.pathname +
       "#Intent;scheme=https;package=com.android.chrome;S.browser_fallback_url=" +
       encodeURIComponent(go.href) + ";end";
   }
-
-  go.addEventListener("click", function () {
-    if (inApp) return;
-    openedAt = Date.now();
-    try { localStorage.setItem(KEY, String(openedAt)); } catch (e) {}
-  });
-  document.addEventListener("visibilitychange", forwardIfReturning);
-  // Covers browsers that show the group over this page without hiding it.
-  window.addEventListener("focus", forwardIfReturning);
-  // Covers in-app browsers that open the group in the same tab.
-  window.addEventListener("pageshow", forwardIfReturning);
 </script>
 </body>
 </html>
