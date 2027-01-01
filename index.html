@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>depthofRAW Camera: teste katıl</title>
+<meta name="description" content="Android için film görünümlü kamera uygulamasını yayından önce dene. İki adımda teste katıl.">
+<meta property="og:title" content="depthofRAW Camera: teste katıl">
+<meta property="og:description" content="Android için film görünümlü kamera uygulamasını yayından önce dene.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://lefsos.github.io/depthofraw-test/">
+<meta property="og:image" content="https://lefsos.github.io/depthofraw-test/icon.webp">
+<meta name="theme-color" content="#101319">
+<link rel="icon" href="icon.webp" type="image/webp">
+<style>
+@font-face {
+  font-family: "Plus Jakarta Sans";
+  src: url("jakarta-bold.woff2") format("woff2");
+  font-weight: 700;
+  font-display: swap;
+}
+:root {
+  color-scheme: dark;
+  --body: #101319;
+  --raised: #1b1f27;
+  --line: #343943;
+  --ring: #d3c6ab;
+  --ink: #f1eee7;
+  --dim: #b0b2b6;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  min-height: 100vh;
+  min-height: 100svh;
+  display: grid;
+  place-items: center;
+  padding: 32px 20px;
+  background: var(--body);
+  color: var(--ink);
+  font: 400 1rem/1.5 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+}
+main { width: 100%; max-width: 420px; }
+.icon { display: block; width: 104px; height: 104px; margin-bottom: 20px; border-radius: 22px; }
+h1, h2, .btn { font-family: "Plus Jakarta Sans", system-ui, sans-serif; font-weight: 700; }
+h1 { margin: 0 0 8px; font-size: 1.875rem; line-height: 1.15; letter-spacing: -0.02em; text-wrap: balance; }
+p { margin: 0; }
+.lead { color: var(--dim); }
+.account {
+  margin: 24px 0;
+  padding-left: 14px;
+  border-left: 2px solid var(--ring);
+}
+ol { list-style: none; margin: 0; padding: 0; display: grid; gap: 24px; }
+h2 { margin: 0 0 4px; font-size: 1.125rem; line-height: 1.3; }
+li p { color: var(--dim); }
+.btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 54px;
+  margin-top: 12px;
+  padding: 12px 20px;
+  border-radius: 14px;
+  border: 1px solid var(--line);
+  background: var(--raised);
+  color: var(--ink);
+  font-size: 1.0625rem;
+  text-align: center;
+  text-decoration: none;
+}
+.btn:hover { border-color: var(--ring); }
+.btn.next { background: var(--ring); border-color: var(--ring); color: #17140d; }
+.btn.next:hover { background: #e2d7bf; }
+a:focus-visible, summary:focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; border-radius: 14px; }
+.stay { margin-top: 24px; }
+details { margin-top: 20px; border-top: 1px solid var(--line); }
+summary { padding: 14px 0; min-height: 48px; cursor: pointer; }
+details ul { margin: 0; padding: 0 0 8px 20px; color: var(--dim); }
+details li + li { margin-top: 8px; }
+.privacy { margin-top: 12px; font-size: 0.875rem; color: var(--dim); }
+</style>
+</head>
+<body>
+<main>
+  <img class="icon" src="icon.webp" width="104" height="104" alt="">
+  <h1>depthofRAW Camera'yı yayından önce dene</h1>
+  <p class="lead">Android için film görünümlü kamera uygulaması.</p>
+
+  <p class="account">İki adımda da telefonundaki Play Store hesabını kullan.</p>
+
+  <ol>
+    <li>
+      <h2>1. Test grubuna katıl</h2>
+      <p>Açılan sayfada gruba katıl, sonra buraya dön.</p>
+      <a class="btn next" id="join" href="https://groups.google.com/g/depthofraw-testers" target="_blank" rel="noopener">Gruba katıl</a>
+    </li>
+    <li>
+      <h2>2. Uygulamayı indir</h2>
+      <p>Test kullanıcısı olmayı kabul et, sonra Google Play'den indir.</p>
+      <a class="btn" id="test" href="https://play.google.com/apps/testing/com.depthofraw.camera" target="_blank" rel="noopener">Teste katıl ve indir</a>
+    </li>
+  </ol>
+
+  <p class="stay">Lütfen en az 14 gün testte kal. Uygulamanın herkese açılması buna bağlı.</p>
+
+  <details>
+    <summary>"Uygulama kullanılamıyor" yazıyorsa</summary>
+    <ul>
+      <li>Önce 1. adımı tamamla.</li>
+      <li>İki sayfada da aynı Google hesabının açık olduğuna bak.</li>
+      <li>Gruba yeni katıldıysan biraz bekleyip tekrar dene.</li>
+      <li>Bu sayfayı Instagram gibi bir uygulamanın içinden açtıysan Chrome'da aç.</li>
+      <li>Test şu an yalnızca Türkiye'de açık.</li>
+    </ul>
+  </details>
+
+  <p class="privacy">Gruba katılınca e-posta adresini yalnızca grup yöneticileri görür.</p>
+</main>
+<script>
+  // Once the group page has been opened, step 2 becomes the highlighted button.
+  document.getElementById("join").addEventListener("click", function () {
+    this.classList.remove("next");
+    document.getElementById("test").classList.add("next");
+  });
+</script>
+</body>
+</html>
